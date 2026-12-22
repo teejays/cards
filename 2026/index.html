@@ -135,10 +135,10 @@ const at=(x,y,k,cut)=>({transform:`translate(${x}px,${y}px) scale(${k})`,clipPat
 function fit(){
  const e=$('mf').getBoundingClientRect(),W=page.offsetWidth,H=page.offsetHeight,k=e.width*.9/W,h=e.height,x=e.left+e.width*.05,full=H*k;
  const c0=Math.min(full,h*.9),c1=Math.min(full,h*1.3),low=full>c1?.64:.44,d=Math.max(h*.3,14-e.top-h*low+c1);
- return{inside:at(x,e.top+h*.05,k,H-c0/k),out:at(x,e.top+d+h*low-c1,k,H-c1/k),d,gone:innerHeight-e.top+h*.75}}
+ return{inside:at(x,e.top+h*.05,k,H-c0/k),out:at(x-e.width*.02,e.top+d+h*low-c1*1.045,k*1.045,H-c1/k),d,gone:innerHeight-e.top+h*.75}}
 const tuck=()=>{if(B.classList.contains('shut')&&!busy)Object.assign(page.style,fit().inside)};
 let busy=false;
-const free=()=>{B.classList.remove('shut');page.style.transform=page.style.clipPath='';page.inert=false;busy=false;size='';draw()};
+const free=()=>{B.classList.remove('shut');page.style.transform=page.style.clipPath='';page.inert=false;busy=false;draw();pos=goal();place()};
 $('seal').onclick=async()=>{
  if(busy)return;busy=true;play();
  if(still.matches)return free();
@@ -148,9 +148,10 @@ $('seal').onclick=async()=>{
  go(document.querySelector('.flapshade'),{opacity:[1,0]},{duration:300,delay:200});
  go(flap,{transform:['rotateX(0)','rotateX(180deg)']},{duration:850,delay:200,easing:'cubic-bezier(.5,0,.3,1)'});
  go($('ml'),{zIndex:[9,9,6,6],offset:[0,.5,.5,1]},{duration:850,delay:200});
- // 0.8s to 1.95s: card slides up out of the envelope. 1.95s to 3.35s: it grows into the page as the envelope drops away.
- const T={duration:2550,delay:800},m=.45,up='cubic-bezier(.45,0,.25,1)',grow='cubic-bezier(.6,0,.15,1)';
- for(const el of mail)go(el,[{translate:'0 0',easing:up},{translate:`0 ${g.d}px`,offset:m,easing:'cubic-bezier(.5,0,.6,1)'},{translate:`0 ${g.gone}px`,offset:.88},{translate:`0 ${g.gone}px`}],T);
+ // The card slides up out of the envelope, then grows into the page as the envelope drops away. The easings hand over
+ // at speed, so there is no stop between the two.
+ const T={duration:2500,delay:750},m=.4,up='cubic-bezier(.45,0,.75,.8)',grow='cubic-bezier(.35,.2,.15,1)';
+ for(const el of mail)go(el,[{translate:'0 0',easing:up},{translate:`0 ${g.d}px`,offset:m,easing:'cubic-bezier(.4,.15,.6,1)'},{translate:`0 ${g.gone}px`,offset:.8},{translate:`0 ${g.gone}px`}],T);
  await go(page,[{...g.inside,easing:up},{...g.out,offset:m,easing:grow},at(0,0,1,0)],T);
  free();all.forEach(a=>a.cancel())};
 $('again').onclick=()=>{want=false;song.pause();song.currentTime=0;scrollTo({top:0,behavior:'instant'});B.classList.add('shut');page.inert=true;tuck();$('seal').focus({preventScroll:true})};
@@ -159,10 +160,9 @@ addEventListener('resize',tuck);
 // Track: runs down the free side of each photo, crosses in the gaps, loops after .loop photos.
 const ride=$('ride'),svg=$('rail');let path,tab=[],len=0,cars=[],pos=0,raf=0,size='';
 function draw(){
- if(B.classList.contains('shut'))return;
- const R=ride.getBoundingClientRect(),W=R.width,H=R.height;if(size==W+'|'+H)return;size=W+'|'+H;
- const small=W<640,f=[...ride.querySelectorAll('figure')].map(e=>{const r=e.getBoundingClientRect(),t=r.top-R.top,left=r.left-R.left<W/2-r.width/2+1&&r.left-R.left<40;
-  return{t:t-14,b:t+r.height+14,left,loop:e.classList.contains('loop'),x:left?(r.right-R.left+W-(small?6:24))/2:(r.left-R.left+(small?6:24))/2}});
+ const W=ride.offsetWidth,H=ride.offsetHeight;if(!W||size==W+'|'+H)return;size=W+'|'+H;
+ const small=W<640,f=[...ride.querySelectorAll('figure')].map(e=>{const l=e.offsetLeft,r=l+e.offsetWidth,t=e.offsetTop,left=l<40,o=small?6:24;
+  return{t:t-14,b:t+e.offsetHeight+14,left,loop:e.classList.contains('loop'),x:left?(r+W-o)/2:(l+o)/2}});
  let d=`M${W/2} 0`,x=W/2,y=0;
  f.forEach((p,i)=>{
   const a=small?0:W*.1*(p.left?1:-1),m=(y+p.t)/2;
@@ -184,6 +184,7 @@ function goal(){const y=innerHeight*.55-ride.getBoundingClientRect().top;let a=0
 function place(){cars.forEach((c,i)=>{const s=pos-i*30,p=path.getPointAtLength(s),q=path.getPointAtLength(s-2);c.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI})`)})}
 function tick(){const g=goal(),v=g-pos;pos+=still.matches||Math.abs(v)<.6?v:Math.max(-46,Math.min(46,v*.12));place();raf=pos==g?0:requestAnimationFrame(tick)}
 addEventListener('scroll',()=>{if(!raf&&path&&!B.classList.contains('shut'))raf=requestAnimationFrame(tick)},{passive:true});
-const ro=new ResizeObserver(draw);ro.observe(ride);tuck();
+const ro=new ResizeObserver(draw);ro.observe(ride);tuck();draw();
+document.querySelector('header img').decode().catch(()=>{});
 }
 </script></body></html>
