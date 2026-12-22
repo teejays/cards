@@ -66,11 +66,12 @@ h3{margin:4px 0 6px;font:italic 500 clamp(30px,3.6vw,42px)/1.1 var(--serif);text
 .stop p{line-height:1.35;color:var(--soft);text-wrap:pretty}
 .stop img{aspect-ratio:3/4;object-fit:cover;margin-top:18px;background:#f4f1ea}
 .stop img+img{width:58%;aspect-ratio:1;margin:-17% 0 0 auto;border:7px solid #fff;border-width:7px 0 0 7px;position:relative}
-.stop img.hi{object-position:50% 22%}.stop img.lo{object-position:50% 88%}
+.stop img.wide1{aspect-ratio:4/3;object-position:50% 45%}.stop img.hi{object-position:50% 22%}.stop img.lo{object-position:50% 88%}
 .stop img.wide{width:66%;aspect-ratio:4/3}
 
 footer{max-width:820px;margin:auto;padding:0 24px 70px;text-align:center}
-footer p:first-child{font-size:clamp(25px,3.2vw,34px);line-height:1.4;text-wrap:balance}
+footer .last{display:block;width:min(100%,460px);aspect-ratio:5/6;object-fit:cover;margin:0 auto 44px}
+footer p:first-of-type{font-size:clamp(25px,3.2vw,34px);line-height:1.4;text-wrap:balance}
 .love{font:400 clamp(70px,10vw,110px)/1 var(--script);padding-top:42px}
 .us{font:400 clamp(27px,5vw,44px)/1.2 var(--caps);letter-spacing:.14em;padding-top:12px}
 .when{font:400 18px/1.4 var(--caps);letter-spacing:.14em;color:var(--soft)}
@@ -105,16 +106,17 @@ footer p:first-child{font-size:clamp(25px,3.2vw,34px);line-height:1.4;text-wrap:
 <section id="ride" aria-label="Our year, stop by stop">
  <svg id="rail" aria-hidden="true"></svg>
  <article class="stop"><time datetime="2026-02">February</time><h3>Mexico City</h3><p>Monika is up before dawn for a sky full of balloons. New country number one.</p><img src="balloons.jpg" alt="Dozens of hot air balloons over a town at sunrise"></article>
- <article class="stop"><time datetime="2026-03-26">March</time><h3>Cherry blossoms in DC</h3><p>Our last spring living in the city.</p><img src="blossoms.jpg" alt="Talha and Monika under cherry blossoms by the water at sunset"></article>
- <article class="stop loop"><time datetime="2026-04-14">April 14</time><h3>Talha becomes a US citizen</h3><p>One small flag, one very big day.</p><img src="citizen.jpg" alt="A small American flag held over a letter that says Congratulations on Becoming a U.S. Citizen"></article>
- <article class="stop"><time datetime="2026-07-08">July 8</time><h3>A new job for Talha</h3><p>First day, then straight to the mountains.</p></article>
- <article class="stop"><time datetime="2026-07-14">July</time><h3>Wildflowers in Crested Butte</h3><p>Colorado was showing off.</p><img src="butte.jpg" alt="Talha and Monika on a mountain trail beside yellow wildflowers"><img src="wildflowers.jpg" alt="A field of orange wildflowers at dusk" class="wide"></article>
- <article class="stop"><time datetime="2026-10-01">October 1</time><h3>A new home</h3><p>We traded DC for Old Town Alexandria.</p></article>
- <article class="stop loop"><time datetime="2026-10-16">October 16</time><h3>Five years married</h3><p>Celebrated in Copenhagen, on an actual roller coaster. New country number two for Monika.</p><img src="ride.jpg" alt="Talha and Monika strapped into a roller coaster at night"><img src="copenhagen.jpg" alt="Talha and Monika smiling in a windy selfie by the water" class="hi"></article>
- <article class="stop"><time datetime="2026-11-03">November 3</time><h3>Talha votes for the first time</h3><p>The sticker was worth the wait.</p><img src="voted.jpg" alt="A City of Alexandria I Voted sticker on a white T-shirt"></article>
+ <article class="stop"><time datetime="2026-03">March</time><h3>Cherry blossoms in DC</h3><p>Our last spring living in the city, and Talha is trying out a mustache.</p><img src="blossoms.jpg" alt="Talha and Monika under cherry blossoms by the water at sunset"></article>
+ <article class="stop loop"><time datetime="2026-04">April</time><h3>Talha becomes a US citizen</h3><p>One small flag, one very big day.</p><img src="citizen.jpg" alt="A small American flag held over a letter that says Congratulations on Becoming a U.S. Citizen"></article>
+ <article class="stop"><time datetime="2026-07">July</time><h3>Talha starts heading engineering at Spark Neuro</h3><p>Mingling AI and healthcare data analytics.</p></article>
+ <article class="stop"><time datetime="2026-07">July</time><h3>Wildflowers in Crested Butte</h3><p>Colorado was showing off. The mustache had been voted out.</p><img src="butte.jpg" alt="Talha and Monika on a mountain trail beside yellow wildflowers"><img src="wildflowers.jpg" alt="A field of orange wildflowers at dusk" class="wide"></article>
+ <article class="stop"><time datetime="2026-10">October</time><h3>A new home</h3><p>We traded DC for Old Town Alexandria.</p><img src="oldtown.jpg" alt="A tall Christmas tree covered in golden lights in Old Town Alexandria"></article>
+ <article class="stop loop"><time datetime="2026-10">October</time><h3>Five years married</h3><p>Celebrated in Copenhagen, on an actual roller coaster. New country number two for Monika.</p><img src="ride.jpg" alt="Talha and Monika strapped into a roller coaster at night"><img src="copenhagen.jpg" alt="Talha and Monika smiling in a windy selfie by the water" class="hi"></article>
+ <article class="stop"><time datetime="2026-11">November</time><h3>Talha votes for the first time</h3><p>The sticker was worth the wait.</p><img src="voted.jpg" alt="A City of Alexandria I Voted sticker on a white T-shirt"></article>
  <article class="stop"><time datetime="2026-11">November</time><h3>Sri Lanka</h3><p>A wedding and a whole lot of elephants. New country number three for Monika.</p><img src="elephants.jpg" alt="A herd of elephants with calves on green grass"><img src="wedding.jpg" alt="Talha and Monika laughing together at a garden wedding" class="lo"></article>
 </section>
 <footer>
+ <img class="last" src="festive.jpg" alt="Talha and Monika reflected in a glass ornament on a Christmas tree">
  <p>Through every climb and drop, we were grateful to have you in our lives. Thank you for being with us on this ride.</p>
  <p class="love">with love</p><p class="us">TALHA &amp; MONIKA</p><p class="when">WINTER | 2026</p>
  <button id="again">Ride again</button>
