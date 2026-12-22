@@ -12,38 +12,32 @@
 :root{color-scheme:light;--ink:#1f2321;--soft:#5c615e;--gold:#a37a34;--lite:#e3c886;--pine:#143029;--script:"Herr Von Muellerhoff","Snell Roundhand",cursive;--serif:"Cormorant Garamond",Georgia,serif;--caps:Bellefair,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:500 22px/1.5 var(--serif);overflow-x:clip}
-body.shut{overflow:hidden}
+html{overflow-y:scroll}
 img{display:block;width:100%}
 h1,h2,p,figure{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 
-/* envelope */
-#env{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:clamp(28px,6vh,60px);background:radial-gradient(circle at 50% 38%,#24493f,var(--pine) 70%);transition:opacity .9s 1.9s,visibility 0s 2.8s}
-.open #env{opacity:0;visibility:hidden}
-#mail{--w:min(86vw,560px,92vh);position:relative;width:var(--w);height:calc(var(--w)*.68);perspective:1400px;filter:drop-shadow(0 26px 30px #0007);transition:transform 1.2s .9s cubic-bezier(.5,0,.2,1)}
-#mail>*{position:absolute}
+/* envelope: the page itself is the card. While shut it is a fixed, scaled-down sheet between the envelope's back and front. */
+#env,.mail{display:none}
+.shut #env{display:block;position:fixed;inset:0;z-index:5;background:radial-gradient(circle at 50% 42%,#24493f,var(--pine) 70%)}
+.shut .mail{--w:min(86vw,560px,92vh);display:block;position:fixed;left:calc(50% - var(--w)/2);top:calc(47% - var(--w)*.34);width:var(--w);height:calc(var(--w)*.68);pointer-events:none}
+.mail>*{position:absolute}
+#mb{z-index:6;filter:drop-shadow(0 26px 30px #0007)}
+.shut #page{position:fixed;inset:0;z-index:7;overflow:hidden;background:#fff;transform-origin:0 0}
+#mf{z-index:8;filter:drop-shadow(0 -2px 5px #0003)}
+#ml{z-index:9;perspective:1400px}
 .back{inset:0;background:linear-gradient(160deg,#c9a45a,#ecd79d 45%,#b88f45);border-radius:4px}
-.card{left:5%;right:5%;top:5%;height:88%;background:#fff;overflow:hidden;transition:transform 1.2s .8s cubic-bezier(.3,0,.2,1)}
-.card img{height:100%;object-fit:cover;object-position:50% 60%}
-.card b{position:absolute;inset:0;background:linear-gradient(#fff 12%,#fff0 60%)}
-.card span{position:absolute;left:0;right:0;top:9%;text-align:center;font:400 calc(var(--w)*.17)/1 var(--script)}
 .front{inset:0;border-radius:4px;background:#f2efe8;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
 .fold{inset:0;border-radius:4px;background:linear-gradient(#fbf9f4,#f6f3ec);clip-path:polygon(0 100%,50% 48%,100% 100%)}
 .name{left:8%;right:8%;bottom:7%;text-align:center;font:400 calc(var(--w)*.085)/1.1 var(--script);overflow-wrap:anywhere}
-.flap{left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform .8s .25s ease-in,z-index 0s .65s;z-index:3;transform-style:preserve-3d}
-.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#f4f1ea,#fffdf8);backface-visibility:hidden}
-.flap i+i{background:linear-gradient(0deg,#b88f45,#ecd79d);transform:rotateX(180deg)}
-.flapshade{left:0;right:0;top:1.2%;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:#14302922;z-index:2;transition:opacity .3s}
-#seal{z-index:4;left:50%;top:60%;width:calc(var(--w)*.17);min-width:64px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f3e2b0,#c9a45a 45%,#94702e);box-shadow:0 3px 7px #0005,inset 0 0 0 5px #b0873d66,inset 0 0 0 6px #fff5;color:#4d3a12;font:400 calc(var(--w)*.045)/1 var(--caps);padding:0;transition:opacity .35s,scale .35s}
+.flap{left:0;right:0;top:0;height:62%;transform-origin:top;transform-style:preserve-3d}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#f4f1ea,#fffdf8);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap i+i{clip-path:polygon(0 100%,100% 100%,50% 0);background:linear-gradient(#ecd79d,#b88f45);transform:rotateX(180deg)}
+.flapshade{left:0;right:0;top:1.2%;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:#14302922}
+#seal{pointer-events:auto;left:50%;top:60%;width:calc(var(--w)*.17);min-width:64px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f3e2b0,#c9a45a 45%,#94702e);box-shadow:0 3px 7px #0005,inset 0 0 0 5px #b0873d66,inset 0 0 0 6px #fff5;color:#4d3a12;font:400 calc(var(--w)*.045)/1 var(--caps);padding:0;transition:scale .3s}
 #seal:hover{scale:1.06}
-.open #seal{opacity:0;scale:1.3}
-.open .flap{transform:rotateX(180deg);z-index:-1}
-.open .flapshade{opacity:0}
-.open .card{transform:translateY(-62%)}
-.open #mail{transform:translateY(22%)}
-#hint{color:#f0e6cc;font:italic 500 22px/1.3 var(--serif);transition:opacity .3s}
-.open #hint{opacity:0}
+#hint{position:absolute;left:0;right:0;top:calc(47% + min(86vw,560px,92vh)*.34 + clamp(28px,6vh,60px));text-align:center;color:#f0e6cc;font:italic 500 22px/1.3 var(--serif)}
 
 #music{position:fixed;z-index:8;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 10px #0003;display:grid;place-items:center;padding:0}
 #music svg{width:22px;fill:none;stroke:#80601f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -82,19 +76,14 @@ footer p:first-child{font-size:clamp(25px,3.2vw,34px);line-height:1.4;text-wrap:
  #ride{padding-inline:16px;--gap:150px}figure{width:76%}
  .us{letter-spacing:.08em}
 }
-@media(prefers-reduced-motion:reduce){#env,#env *{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
-<noscript><style>#env{display:none}body.shut{overflow:auto}</style></noscript>
+<noscript><style>.shut #env,.shut .mail{display:none}.shut #page{position:static}</style></noscript>
 </head><body class="shut">
 
-<div id="env"><div id="mail">
- <div class="back"></div>
- <div class="card"><img src="meadow-wide.jpg" alt=""><b></b><span>happy holidays</span></div>
- <div class="front"></div><div class="fold"></div>
- <p class="name" id="to">For you</p>
- <div class="flapshade"></div><div class="flap"><i></i><i></i></div>
- <button id="seal" aria-label="Open the envelope">T &amp; M</button>
-</div><p id="hint">Tap the seal to open</p></div>
+<div id="env"><p id="hint">Tap the seal to open</p></div>
+<div class="mail" id="mb"><div class="back"></div></div>
+<div class="mail" id="mf"><div class="front"></div><div class="fold"></div><p class="name" id="to">For you</p><div class="flapshade"></div></div>
+<div class="mail" id="ml"><div class="flap"><i></i><i></i></div><button id="seal" aria-label="Open the envelope">T &amp; M</button></div>
 
 <audio id="song" src="music.mp3" loop preload="auto"></audio>
 <main id="page" inert>
@@ -139,12 +128,38 @@ const play=()=>{want=true;song.play().catch(sync)};
 song.onplay=song.onpause=sync;
 knob.onclick=()=>{if(song.paused)play();else{want=false;song.pause()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause();else if(want)song.play().catch(sync)});
-$('seal').onclick=()=>{play();B.classList.add('open');$('page').inert=false;setTimeout(()=>{B.classList.remove('shut');draw()},still.matches?0:1900)};
-$('again').onclick=()=>{want=false;song.pause();song.currentTime=0;scrollTo({top:0,behavior:'instant'});B.classList.add('shut');B.classList.remove('open');$('page').inert=true;$('seal').focus({preventScroll:true})};
+
+// Opening. Everything is measured from the envelope, so the last frame of the card is exactly the page at scroll 0.
+const page=$('page'),mail=['mb','mf','ml'].map($),flap=document.querySelector('.flap');
+const at=(x,y,k,cut)=>({transform:`translate(${x}px,${y}px) scale(${k})`,clipPath:`inset(0 0 ${cut}px 0)`});
+function fit(){
+ const e=$('mf').getBoundingClientRect(),W=page.offsetWidth,H=page.offsetHeight,k=e.width*.9/W,h=e.height,x=e.left+e.width*.05,full=H*k;
+ const c0=Math.min(full,h*.9),c1=Math.min(full,h*1.3),low=full>c1?.64:.44,d=Math.max(h*.3,14-e.top-h*low+c1);
+ return{inside:at(x,e.top+h*.05,k,H-c0/k),out:at(x,e.top+d+h*low-c1,k,H-c1/k),d,gone:innerHeight-e.top+h*.75}}
+const tuck=()=>{if(B.classList.contains('shut')&&!busy)Object.assign(page.style,fit().inside)};
+let busy=false;
+const free=()=>{B.classList.remove('shut');page.style.transform=page.style.clipPath='';page.inert=false;busy=false;size='';draw()};
+$('seal').onclick=async()=>{
+ if(busy)return;busy=true;play();
+ if(still.matches)return free();
+ const g=fit(),all=[],go=(el,frames,o)=>{const a=el.animate(frames,{fill:'both',...o});all.push(a);return a.finished};
+ go($('seal'),{opacity:[1,0],scale:[1,1.3]},{duration:350});
+ go($('hint'),{opacity:[1,0]},{duration:300});
+ go(document.querySelector('.flapshade'),{opacity:[1,0]},{duration:300,delay:200});
+ go(flap,{transform:['rotateX(0)','rotateX(180deg)']},{duration:850,delay:200,easing:'cubic-bezier(.5,0,.3,1)'});
+ go($('ml'),{zIndex:[9,9,6,6],offset:[0,.5,.5,1]},{duration:850,delay:200});
+ // 0.8s to 1.95s: card slides up out of the envelope. 1.95s to 3.35s: it grows into the page as the envelope drops away.
+ const T={duration:2550,delay:800},m=.45,up='cubic-bezier(.45,0,.25,1)',grow='cubic-bezier(.6,0,.15,1)';
+ for(const el of mail)go(el,[{translate:'0 0',easing:up},{translate:`0 ${g.d}px`,offset:m,easing:'cubic-bezier(.5,0,.6,1)'},{translate:`0 ${g.gone}px`,offset:.88},{translate:`0 ${g.gone}px`}],T);
+ await go(page,[{...g.inside,easing:up},{...g.out,offset:m,easing:grow},at(0,0,1,0)],T);
+ free();all.forEach(a=>a.cancel())};
+$('again').onclick=()=>{want=false;song.pause();song.currentTime=0;scrollTo({top:0,behavior:'instant'});B.classList.add('shut');page.inert=true;tuck();$('seal').focus({preventScroll:true})};
+addEventListener('resize',tuck);
 
 // Track: runs down the free side of each photo, crosses in the gaps, loops after .loop photos.
 const ride=$('ride'),svg=$('rail');let path,tab=[],len=0,cars=[],pos=0,raf=0,size='';
 function draw(){
+ if(B.classList.contains('shut'))return;
  const R=ride.getBoundingClientRect(),W=R.width,H=R.height;if(size==W+'|'+H)return;size=W+'|'+H;
  const small=W<640,f=[...ride.querySelectorAll('figure')].map(e=>{const r=e.getBoundingClientRect(),t=r.top-R.top,left=r.left-R.left<W/2-r.width/2+1&&r.left-R.left<40;
   return{t:t-14,b:t+r.height+14,left,loop:e.classList.contains('loop'),x:left?(r.right-R.left+W-(small?6:24))/2:(r.left-R.left+(small?6:24))/2}});
@@ -168,7 +183,7 @@ function draw(){
 function goal(){const y=innerHeight*.55-ride.getBoundingClientRect().top;let a=0,b=tab.length-1;while(a<b){const m=a+b>>1;tab[m]<y?a=m+1:b=m}return Math.max(76,Math.min(len,a*8))}
 function place(){cars.forEach((c,i)=>{const s=pos-i*30,p=path.getPointAtLength(s),q=path.getPointAtLength(s-2);c.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI})`)})}
 function tick(){const g=goal(),v=g-pos;pos+=still.matches||Math.abs(v)<.6?v:Math.max(-46,Math.min(46,v*.12));place();raf=pos==g?0:requestAnimationFrame(tick)}
-addEventListener('scroll',()=>{if(!raf&&path)raf=requestAnimationFrame(tick)},{passive:true});
-const ro=new ResizeObserver(draw);ro.observe(ride);draw();
+addEventListener('scroll',()=>{if(!raf&&path&&!B.classList.contains('shut'))raf=requestAnimationFrame(tick)},{passive:true});
+const ro=new ResizeObserver(draw);ro.observe(ride);tuck();
 }
 </script></body></html>
